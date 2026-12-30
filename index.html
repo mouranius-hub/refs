@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Referências de Maicon Moura</title>
+<meta name="description" content="Referências de design, com crédito e link para o post original.">
+<meta property="og:title" content="Referências de Maicon Moura">
+<meta property="og:description" content="Referências de design, com crédito e link para o post original.">
+<style>
+@font-face { font-family: Schibsted; src: url(fonte.woff2) format("woff2"); font-weight: 400 900; }
+:root { color-scheme: light; --m: clamp(16px, .9vw, 20px); --cinza: #717171; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #fff; color: #111; font: 500 13px/1.4 Schibsted, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; border-radius: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 1.5px solid #111; outline-offset: 4px; }
+header, .barra { display: grid; grid-template-columns: 1fr 1fr; padding: 0 var(--m); align-items: start; }
+header { padding-top: 18px; height: min(46vh, 420px); }
+h1 { font-size: 13px; font-weight: 600; }
+h1 span { color: var(--cinza); font-weight: 500; }
+nav, .modos { display: flex; gap: clamp(20px, 4vw, 64px); }
+nav a { color: var(--cinza); } nav a:hover { color: #111; }
+.barra { position: sticky; top: 0; z-index: 3; background: #fff; padding-block: 8px; }
+.barra button { padding: 6px 0; }
+.modos { gap: 20px; }
+.modos button, .ordem button, .tipos button { color: var(--cinza); }
+[aria-pressed=true] { color: #111 !important; }
+#painel { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0 18px; }
+#painel[hidden] { display: none; }
+.tipos { display: grid; grid-template-columns: repeat(2, max-content); column-gap: clamp(28px, 5vw, 80px); justify-items: start; }
+.tipos sup { font-size: 9px; margin-left: 3px; }
+.lado { display: grid; gap: 14px; align-content: start; }
+.ordem { display: flex; gap: 20px; }
+input { border-bottom: 1px solid #111; padding: 6px 0; width: min(280px, 100%); }
+input::placeholder { color: var(--cinza); opacity: 1; }
+main { min-height: 70vh; padding-bottom: 120px; }
+.grade { display: grid; grid-template-columns: repeat(5, 1fr); padding: 48px calc(var(--m) * 2) 0; row-gap: clamp(80px, 9vw, 150px); }
+.item { display: block; width: var(--w); margin-top: var(--y); margin-left: var(--x); align-self: start; }
+.item img, #olho img { display: block; width: 100%; aspect-ratio: 246/326; object-fit: cover; background: #eee; }
+.item b { display: block; font-weight: 500; margin-top: 9px; text-wrap: balance; }
+.item i { font-style: normal; color: var(--cinza); display: block; }
+.item u { display: inline-block; margin-top: 6px; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.item img { transition: opacity .35s; }
+@media (hover: hover) { .grade:has(.item:hover) .item:not(:hover) img { opacity: .35; } }
+.lista { padding: 48px var(--m) 0; }
+.letra { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #111; padding: 10px 0 44px; }
+.letra h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
+.letra li { list-style: none; } .letra ul { padding: 0; }
+.letra a { display: grid; grid-template-columns: 1fr 1.4fr 80px 76px; gap: 16px; padding: 5px 0; }
+.letra a u { text-align: right; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.letra a span:nth-child(3) { color: var(--cinza); text-align: right; }
+.lista:has(a:hover) a:not(:hover), .lista:has(a:hover) a:not(:hover) span { color: #8a8a8a; }
+#olho { position: fixed; z-index: 2; width: 210px; left: calc(var(--m) + 9vw); top: 50%; translate: 0 -50%; pointer-events: none; }
+footer { padding: 24px var(--m) 32px; color: var(--cinza); } footer a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+.vazio { padding: 80px calc(var(--m) * 2); }
+@media (max-width: 760px) {
+  header { height: 34vh; }
+  .grade { grid-template-columns: repeat(2, 1fr); row-gap: 56px; padding-top: 28px; }
+  .letra { grid-template-columns: 44px 1fr; } .letra h2 { font-size: 1.5rem; }
+  .letra a { grid-template-columns: 1fr 1fr 66px; } .letra a span:nth-child(3), #olho { display: none; }
+  #painel { grid-template-columns: 1fr; gap: 18px; }
+  .barra button { padding: 10px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .item img { transition: none; } }
+</style>
+</head>
+<body>
+<header><h1>Maicon Moura <span>Referências</span></h1><nav><a href="https://maiconmoura.com">Trabalhos</a><a href="https://zine.maiconmoura.com">Zines</a></nav></header>
+<div class="barra">
+  <div><button type="button" id="abre" aria-expanded="false" aria-controls="painel">Filtrar +</button></div>
+  <div class="modos"><button type="button" data-modo="grade">Imagens</button><button type="button" data-modo="lista">Lista A–Z</button></div>
+  <div id="painel" hidden>
+    <div class="tipos"></div>
+    <div class="lado"><input type="search" id="busca" placeholder="Buscar autor ou título" aria-label="Buscar autor ou título">
+    <div class="ordem"><button type="button" data-ordem="salvo">Salvos recentes</button><button type="button" data-ordem="az">Autor A–Z</button></div></div>
+  </div>
+</div>
+<main aria-live="polite"></main>
+<footer>Os trabalhos são de seus autores. Quer que o seu saia daqui? <a href="mailto:maiconsmoura.design@gmail.com">maiconsmoura.design@gmail.com</a></footer>
+<div id="olho" hidden><img alt=""></div>
+<script>
+const R = [{"c":"DhkaeCDtVl1","t":"Greek Pizza","a":"Abul Kalam","k":"Identidade","i":"img/DhkaeCDtVl1.webp"},
+{"c":"Dg7_YInAqH_","t":"Camisetas no varal da estante","a":"Steffi Bauer","k":"Produto","i":"img/Dg7_YInAqH_.webp"},
+{"c":"DgXu4wcldyl","t":"Cama sem graça? Aqui não","a":"tugi","k":"Identidade","i":"img/DgXu4wcldyl.webp"},
+{"c":"DhK-N-URcpp","t":"The Cozy Mail Club, dezembro","a":"EurekartStudio","k":"Produto","i":"img/DhK-N-URcpp.webp"},
+{"c":"DhC9di6EjKn","t":"We are looking for creatives","a":"Maison Bokchoy","k":"Lettering","i":"img/DhC9di6EjKn.webp"},
+{"c":"DhVWFVGTY0T","t":"Pintar um robin no Procreate","a":"DrifterStudio","k":"Processo","i":"img/DhVWFVGTY0T.webp"},
+{"c":"DhbzyTNxMc1","t":"Boneco de neve em nanquim","a":"Ito Izumi","k":"Ilustração","i":"img/DhbzyTNxMc1.webp"},
+{"c":"Dha8e-Io8id","t":"Rabisco de personagem","a":"mae","k":"Processo","i":"img/Dha8e-Io8id.webp"},
+{"c":"Dg8DhOpRJV0","t":"You could suffer in heaven","a":"Defaced","k":"Ilustração","i":"img/Dg8DhOpRJV0.webp"},
+{"c":"DgsWTnXo9o2","t":"Caixa de Sprite vira caderno","a":"Ian Barnard","k":"Produto","i":"img/DgsWTnXo9o2.webp"},
+{"c":"Dg0ueXYTdv7","t":"Caderninhos de embalagem","a":"jin m. handmade","k":"Produto","i":"img/Dg0ueXYTdv7.webp"},
+{"c":"DhGCBH5hFPU","t":"Doubtly, o elefante","a":"Defaced","k":"Ilustração","i":"img/DhGCBH5hFPU.webp"},
+{"c":"DIjKncqMvBv","t":"Elder, bebidas adaptógenas","a":"Stepan Solodkov","k":"Embalagem","i":"img/DIjKncqMvBv.webp"},
+{"c":"DgsmussiLPh","t":"Unstable Friends, Jumbo Air","a":"Unstable Friends","k":"Cartaz","i":"img/DgsmussiLPh.webp"},
+{"c":"Dc3gWzURTY7","t":"Garota de botas vermelhas","a":"POPCORN corp.","k":"Ilustração","i":"img/Dc3gWzURTY7.webp"},
+{"c":"DhYWpn2Ncnr","t":"Butter Drot","a":"سفانة","k":"Lettering","i":"img/DhYWpn2Ncnr.webp"},
+{"c":"DhP3RC7H7xm","t":"How to use book store","a":"아포포","k":"Ilustração","i":"img/DhP3RC7H7xm.webp"},
+{"c":"DhBeQvzFJfb","t":"Design trends for 2027","a":"Leonora","k":"Cartaz","i":"img/DhBeQvzFJfb.webp"},
+{"c":"DgotZnnyw86","t":"Lineart em PNG","a":"Key","k":"Processo","i":"img/DgotZnnyw86.webp"},
+{"c":"Dg760_ygb1t","t":"Carro a duas mãos","a":"Daniel Fatemi","k":"Cartaz","i":"img/Dg760_ygb1t.webp"},
+{"c":"DhG5Q65CS1O","t":"Personagens em magenta e verde","a":"guvo","k":"Ilustração","i":"img/DhG5Q65CS1O.webp"},
+{"c":"DayAFuGCLxs","t":"Midday's Holy Sandwich","a":"Ezel","k":"Identidade","i":"img/DayAFuGCLxs.webp"},
+{"c":"DgxWaFQiLtR","t":"Dear Dough","a":"studiobainne","k":"Embalagem","i":"img/DgxWaFQiLtR.webp"},
+{"c":"Dgcpr7bCMn_","t":"Tuti Café","a":"Maicon Moura","k":"Identidade","i":"img/Dgcpr7bCMn_.webp"},
+{"c":"Dg0t7zYRwx4","t":"Efeito Lego no Illustrator","a":"Alireza","k":"Processo","i":"img/Dg0t7zYRwx4.webp"},
+{"c":"DbSWgK_swhK","t":"Today is my day","a":"PANTASINA","k":"Produto","i":"img/DbSWgK_swhK.webp"},
+{"c":"DgNKhrgCEvI","t":"Dreamin' Night","a":"Ryu Okubo","k":"Cartaz","i":"img/DgNKhrgCEvI.webp"},
+{"c":"De9FjaNjWoO","t":"Mural na porta do galpão","a":"Philip Lindeman","k":"Ilustração","i":"img/De9FjaNjWoO.webp"},
+{"c":"Dgfhsuvgu8_","t":"Excuse me, I'm making sound","a":"Darren Shaddick","k":"Ilustração","i":"img/Dgfhsuvgu8_.webp"},
+{"c":"Dgc05uhAthh","t":"Boné do cavalinho","a":"Darren Shaddick","k":"Produto","i":"img/Dgc05uhAthh.webp"},
+{"c":"DezHeQMjMN7","t":"Café de la Presse","a":"Buzzeeify","k":"Identidade","i":"img/DezHeQMjMN7.webp"},
+{"c":"DgExXIYjdzu","t":"Después del grito","a":"Ibán Ramón","k":"Cartaz","i":"img/DgExXIYjdzu.webp"},
+{"c":"Df-rZ76EQIy","t":"Jun Ioneda","a":"FFW","k":"Ilustração","i":"img/Df-rZ76EQIy.webp"},
+{"c":"DgYUuE-STZa","t":"Cartões vintage no Firefly","a":"Kaleb Gonyea","k":"Ferramenta","i":"img/DgYUuE-STZa.webp"},
+{"c":"DgYOzg5gskM","t":"Banda de um homem só","a":"Darren Shaddick","k":"Ilustração","i":"img/DgYOzg5gskM.webp"},
+{"c":"DgXy0B9Eaio","t":"Palhaço do bumbo","a":"Principal","k":"Ilustração","i":"img/DgXy0B9Eaio.webp"},
+{"c":"Df4gflFkzIa","t":"Sites para designer, pt. 5","a":"Kacio Felipe","k":"Ferramenta","i":"img/Df4gflFkzIa.webp"},
+{"c":"DgNZ-y5kcKY","t":"Três coisas para postar mais","a":"Celso Modeneze","k":"Ferramenta","i":"img/DgNZ-y5kcKY.webp"},
+{"c":"DgQgYRWIw5w","t":"Combos de fontes","a":"octarocha","k":"Ferramenta","i":"img/DgQgYRWIw5w.webp"},
+{"c":"DgM0GaytTtn","t":"Aquecimento com Bezier Buddy","a":"Murat Kalkavan","k":"Processo","i":"img/DgM0GaytTtn.webp"},
+{"c":"DgJ008Kla1B","t":"Tipsy Hoss","a":"Ruslan Babkin","k":"Identidade","i":"img/DgJ008Kla1B.webp"},
+{"c":"DgIHq8eHCmf","t":"Mascote roxo","a":"Microsoft Design","k":"Identidade","i":"img/DgIHq8eHCmf.webp"},
+{"c":"Df90eKmiJnj","t":"Graphic design made with heart","a":"George Kempster","k":"Cartaz","i":"img/Df90eKmiJnj.webp"},
+{"c":"DgAzVbTlGY2","t":"Let's go exploring","a":"Adam Seats","k":"Ilustração","i":"img/DgAzVbTlGY2.webp"},
+{"c":"Dfjyh_2gCuj","t":"Abraço na cafeteira","a":"Lou Gille","k":"Ilustração","i":"img/Dfjyh_2gCuj.webp"},
+{"c":"DfVV9ftDZGX","t":"Cadernos escaneados","a":"Jonathan Djob Nkondo","k":"Processo","i":"img/DfVV9ftDZGX.webp"},
+{"c":"Df5ehtaS97T","t":"Da foto ao logo: o sapo","a":"Quigs Art","k":"Processo","i":"img/Df5ehtaS97T.webp"},
+{"c":"DdT9mWyRv27","t":"Uma flor em 30 segundos","a":"Alyssa Low","k":"Processo","i":"img/DdT9mWyRv27.webp"},
+{"c":"Df99w8ZjbHE","t":"UX designer autodidata","a":"Agatha","k":"Processo","i":"img/Df99w8ZjbHE.webp"},
+{"c":"Df5Qww8Sj-B","t":"Peças de skate em 3D","a":"finger industries","k":"Produto","i":"img/Df5Qww8Sj-B.webp"},
+{"c":"Df4iW-QDCcn","t":"Yumiko, cartão","a":"Visual Journal","k":"Identidade","i":"img/Df4iW-QDCcn.webp"},
+{"c":"Df73U_tGQ7E","t":"He was a really great prompter","a":"Tom Froese","k":"Lettering","i":"img/Df73U_tGQ7E.webp"},
+{"c":"Df7BKPUx42B","t":"Gutta skate wax","a":"Bad Jamie","k":"Embalagem","i":"img/Df7BKPUx42B.webp"},
+{"c":"DfpOJiDtCi5","t":"Exchange, duas peças","a":"Anh Do","k":"Identidade","i":"img/DfpOJiDtCi5.webp"},
+{"c":"DfhQyohjYmw","t":"Birthday Calendar","a":"Floor van het Nederend","k":"Ilustração","i":"img/DfhQyohjYmw.webp"},
+{"c":"Df0O1W-msb_","t":"Poetry Foundation","a":"Pentagram","k":"Identidade","i":"img/Df0O1W-msb_.webp"},
+{"c":"Df1bVw8DBSG","t":"Yumiko, etiqueta","a":"Visual Journal","k":"Identidade","i":"img/Df1bVw8DBSG.webp"},
+{"c":"Dfya8Gwltm7","t":"Human Stories","a":"CRAMPIS®","k":"Cartaz","i":"img/Dfya8Gwltm7.webp"},
+{"c":"DUqrqZyCKlR","t":"Leitor debaixo do livro","a":"Andy Sandwich","k":"Ilustração","i":"img/DUqrqZyCKlR.webp"},
+{"c":"DYg-sEECFsQ","t":"Livro de férias, Grind x Penguin","a":"Andy Sandwich","k":"Ilustração","i":"img/DYg-sEECFsQ.webp"},
+{"c":"DfmC8DgxmQG","t":"Cactus Lee Tour","a":"cherrypanther","k":"Cartaz","i":"img/DfmC8DgxmQG.webp"},
+{"c":"DfxEr8Bz79I","t":"Elsie's Dairy no Behance","a":"Tantri Malini","k":"Processo","i":"img/DfxEr8Bz79I.webp"},
+{"c":"Dfe1IYXoxiX","t":"Mãos para hotelaria","a":"Lis Branding","k":"Processo","i":"img/Dfe1IYXoxiX.webp"},
+{"c":"Dfr0ooGiEXW","t":"Descanso na espreguiçadeira","a":"Maria Milenko","k":"Ilustração","i":"img/Dfr0ooGiEXW.webp"},
+{"c":"DfC5_SBCUqd","t":"Necesito pa' calmarme","a":"Walt","k":"Ilustração","i":"img/DfC5_SBCUqd.webp"},
+{"c":"DfJ0dIyuyfY","t":"Resetgrams, Dakar 2026","a":"The Olympic Games","k":"Identidade","i":"img/DfJ0dIyuyfY.webp"},
+{"c":"DfkuPuyAZc8","t":"Copo da mulher dos galões","a":"Almacén de Botellas","k":"Embalagem","i":"img/DfkuPuyAZc8.webp"},
+{"c":"Dfa0wIMlv6k","t":"Mokoview","a":"Jorge Guevara","k":"Ferramenta","i":"img/Dfa0wIMlv6k.webp"},
+{"c":"Cu6SkpTyhN9","t":"Tasting + Pairing","a":"Steve Gavan","k":"Cartaz","i":"img/Cu6SkpTyhN9.webp"},
+{"c":"DM9tVxSRYxE","t":"Cachorro andarilho","a":"Steve Gavan","k":"Ilustração","i":"img/DM9tVxSRYxE.webp"},
+{"c":"DcJ_O8fEkpJ","t":"Rosa na mão","a":"Steve Gavan","k":"Ilustração","i":"img/DcJ_O8fEkpJ.webp"},
+{"c":"DfkE21yDJTj","t":"Gender Test","a":"Visual Journal","k":"Embalagem","i":"img/DfkE21yDJTj.webp"},
+{"c":"DfcELGKGAKW","t":"Corvo leitor","a":"Luis Mendo","k":"Ilustração","i":"img/DfcELGKGAKW.webp"},
+{"c":"DfZT5N5lWE5","t":"Busted","a":"Ruslan Babkin","k":"Identidade","i":"img/DfZT5N5lWE5.webp"},
+{"c":"CxfFRkCqlWE","t":"Cosas para matar gente","a":"Iván Bravo","k":"Ilustração","i":"img/CxfFRkCqlWE.webp"},
+{"c":"C8xavi-xsVX","t":"Coelho garçom","a":"Pao Bassol","k":"Ilustração","i":"img/C8xavi-xsVX.webp"},
+{"c":"DX5Kf4LDjiG","t":"Folha de marcas","a":"Pao Bassol","k":"Identidade","i":"img/DX5Kf4LDjiG.webp"},
+{"c":"DegiHqZFM6j","t":"Hanói, processo","a":"SLIN WORLD","k":"Processo","i":"img/DegiHqZFM6j.webp"},
+{"c":"Db9IcsSIgKL","t":"Frutaria Natural Food","a":"Ismo Studio","k":"Identidade","i":"img/Db9IcsSIgKL.webp"},
+{"c":"DeoWcV2kWyi","t":"Bicicleta a pincel","a":"Les Cyclosophes","k":"Ilustração","i":"img/DeoWcV2kWyi.webp"},
+{"c":"DYwZlOSDcmY","t":"Robin Hood's Bay","a":"ellie four eyes","k":"Ilustração","i":"img/DYwZlOSDcmY.webp"},
+{"c":"DehceHgCEPH","t":"No debí saludar","a":"CRAMPIS®","k":"Ilustração","i":"img/DehceHgCEPH.webp"},
+{"c":"DVR22UzFPwy","t":"Jolly Chimp, sessão 2","a":"CRAMPIS®","k":"Processo","i":"img/DVR22UzFPwy.webp"},
+{"c":"De5kispkQPt","t":"Mão no vermelho","a":"Ricardo Bezerra","k":"Cartaz","i":"img/De5kispkQPt.webp"},
+{"c":"DeMsbjXJk7n","t":"Bruto, specialty coffee","a":"Carly Design","k":"Identidade","i":"img/DeMsbjXJk7n.webp"},
+{"c":"DewinkMivDo","t":"How design can save the world?","a":"Eric Schwarz","k":"Cartaz","i":"img/DewinkMivDo.webp"},
+{"c":"De1S95JkTbD","t":"A Human Agency","a":"Davy Denduyver","k":"Lettering","i":"img/De1S95JkTbD.webp"},
+{"c":"Deuavl5jvRX","t":"Blah! Blah!","a":"Louis Torres","k":"Ilustração","i":"img/Deuavl5jvRX.webp"},
+{"c":"DeuISxNxbe6","t":"Pinheiro em 30 segundos","a":"Alyssa Low","k":"Processo","i":"img/DeuISxNxbe6.webp"},
+{"c":"Det5BgOjDHD","t":"Dúvida na montanha","a":"Nick Olijslager","k":"Ilustração","i":"img/Det5BgOjDHD.webp"},
+{"c":"DeOsP_mEW5A","t":"Fifty Fifty Skateshop","a":"Atelier Signo","k":"Lettering","i":"img/DeOsP_mEW5A.webp"},
+{"c":"DeiruFkNNrL","t":"Ilustração em cinco horas","a":"Tyler Pate","k":"Processo","i":"img/DeiruFkNNrL.webp"},
+{"c":"Defg7yOisuk","t":"Descobrir muda tudo","a":"Discircle","k":"Identidade","i":"img/Defg7yOisuk.webp"},
+{"c":"DdeKUTLGDE1","t":"August 2026","a":"nnene.iie","k":"Cartaz","i":"img/DdeKUTLGDE1.webp"},
+{"c":"DcjCECgjdy8","t":"Opacity, ferramenta vetorial","a":"Zoah","k":"Ferramenta","i":"img/DcjCECgjdy8.webp"},
+{"c":"DdcMFMOieA4","t":"Postura de ilustrador","a":"James Yates","k":"Ilustração","i":"img/DdcMFMOieA4.webp"},
+{"c":"DDXJUx1tByq","t":"Dédicaces em Paris","a":"Simon Landrein","k":"Cartaz","i":"img/DDXJUx1tByq.webp"},
+{"c":"DCmStj9vxHg","t":"Elefante no New York Times","a":"Dave Bowers","k":"Ilustração","i":"img/DCmStj9vxHg.webp"},
+{"c":"DDuR7tyRFwS","t":"Newsprint, Washington Post","a":"Ray Dak Lam","k":"Ilustração","i":"img/DDuR7tyRFwS.webp"},
+{"c":"DeMrzdKEqp5","t":"Distorção de tipografia","a":"Alesya Kutuzova","k":"Ferramenta","i":"img/DeMrzdKEqp5.webp"}];
+const $ = s => document.querySelector(s), main = $('main'), olho = $('#olho');
+const est = { modo: 'grade', tipo: 'Tudo', ordem: 'salvo', q: '' };
+const col = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
+const limpo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const SEM = 'Autor a completar';
+const cria = (t, p = {}, ...f) => { const e = Object.assign(document.createElement(t), p); e.append(...f); return e; };
+// posição de cada peça: coluna, largura (% da coluna), deslocamentos
+const RITMO = [[1,66,0,74],[2,46,2,0],[3,66,0,126],[4,50,2,22],[5,76,4,168],
+               [1,50,0,40],[3,46,0,18],[4,72,-10,96],[5,46,4,0],
+               [1,72,6,20],[2,58,0,120],[3,50,10,0],[4,64,4,70],[5,52,14,30],
+               [2,70,-6,60],[3,62,0,0],[4,46,18,130],[5,68,0,44]];
+const porAutor = (a, b) => (!a.a - !b.a) || col.compare(a.a, b.a) || col.compare(a.t, b.t);
+function atual() {
+  const q = limpo(est.q.trim());
+  const l = R.filter(r => (est.tipo === 'Tudo' || r.k === est.tipo) && (!q || limpo(r.t + ' ' + r.a).includes(q)));
+  return est.ordem === 'az' || est.modo === 'lista' ? l.sort(porAutor) : l;
+}
+const link = r => ({ href: `https://www.instagram.com/p/${r.c}/`, target: '_blank', rel: 'noopener' });
+function grade(l) {
+  const g = cria('div', { className: 'grade' }), cel = matchMedia('(max-width:760px)').matches;
+  l.forEach((r, i) => {
+    const a = cria('a', { className: 'item', ...link(r) }, cria('img', { src: r.i, alt: '', loading: 'lazy' }), cria('b', { textContent: r.t }), cria('i', { textContent: r.a || SEM }), cria('u', { textContent: 'Ver original ↗' }));
+    const [c, w, x, y] = RITMO[i % RITMO.length];
+    a.style.cssText = cel ? `--w:${[82,64,72,88][i%4]}%;--x:${[0,18,14,0][i%4]}%;--y:${[0,44,0,28][i%4]}px` : `grid-column:${c};--w:${w}%;--x:${x}%;--y:${y}px`;
+    g.append(a);
+  });
+  return g;
+}
+function lista(l) {
+  const d = cria('div', { className: 'lista' }), m = new Map();
+  for (const r of l) { const c = limpo(r.a)[0], k = !r.a ? '?' : /[a-z]/.test(c) ? c.toUpperCase() : '#'; m.has(k) || m.set(k, []); m.get(k).push(r); }
+  for (const [k, v] of [...m].sort((a, b) => (a[0] === '?') - (b[0] === '?') || (a[0] === '#') - (b[0] === '#') || col.compare(a[0], b[0])))
+    d.append(cria('section', { className: 'letra' }, cria('h2', { textContent: k }), cria('ul', {}, ...v.map(r => {
+      const a = cria('a', link(r), cria('span', { textContent: r.a || SEM }), cria('span', { textContent: r.t }), cria('span', { textContent: r.k }), cria('u', { textContent: 'Original ↗' }));
+      const ver = () => { olho.hidden = false; olho.firstChild.src = r.i; }, some = () => olho.hidden = true;
+      a.onmouseenter = a.onfocus = ver; a.onmouseleave = a.onblur = some;
+      return cria('li', {}, a);
+    }))));
+  return d;
+}
+function pinta() {
+  const l = atual(); olho.hidden = true;
+  main.replaceChildren(l.length ? (est.modo === 'grade' ? grade(l) : lista(l)) : cria('p', { className: 'vazio', textContent: 'Nada com esse filtro.' }));
+  document.querySelectorAll('[data-modo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === est.modo));
+  document.querySelectorAll('[data-ordem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ordem === (est.modo === 'lista' ? 'az' : est.ordem)));
+  document.querySelectorAll('[data-tipo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === est.tipo));
+  $('#abre').textContent = (est.tipo === 'Tudo' ? 'Filtrar' : est.tipo) + ($('#painel').hidden ? ' +' : ' –');
+}
+const n = {}; R.forEach(r => n[r.k] = (n[r.k] || 0) + 1);
+for (const [k, v] of [['Tudo', R.length], ...Object.entries(n).sort((a, b) => col.compare(a[0], b[0]))]) {
+  const b = cria('button', { type: 'button', textContent: k }, cria('sup', { textContent: v })); b.dataset.tipo = k; $('.tipos').append(b);
+}
+const topo = () => { const y = $('header').offsetHeight; if (scrollY > y) scrollTo(0, y); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'abre') { const p = $('#painel'); p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); return pinta(); }
+  if (b.dataset.modo) est.modo = b.dataset.modo;
+  if (b.dataset.tipo) est.tipo = b.dataset.tipo;
+  if (b.dataset.ordem) { est.ordem = b.dataset.ordem; if (est.ordem === 'salvo') est.modo = 'grade'; }
+  pinta(); topo();
+});
+$('#busca').addEventListener('input', e => { est.q = e.target.value; pinta(); });
+matchMedia('(max-width:760px)').addEventListener('change', pinta);
+pinta();
+</script>
+</body>
+</html>
