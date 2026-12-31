@@ -18,7 +18,7 @@ button, input { font: inherit; color: inherit; background: none; border: 0; padd
 button { cursor: pointer; }
 :focus-visible { outline: 1.5px solid #111; outline-offset: 4px; }
 header, .barra { display: grid; grid-template-columns: 1fr 1fr; padding: 0 var(--m); align-items: start; }
-header { padding-top: 18px; height: min(46vh, 420px); }
+header { padding-top: 18px; padding-bottom: 22px; }
 h1 { font-size: 13px; font-weight: 600; }
 h1 span { color: var(--cinza); font-weight: 500; }
 nav, .modos { display: flex; gap: clamp(20px, 4vw, 64px); }
@@ -37,7 +37,7 @@ nav a { color: var(--cinza); } nav a:hover { color: #111; }
 input { border-bottom: 1px solid #111; padding: 6px 0; width: min(280px, 100%); }
 input::placeholder { color: var(--cinza); opacity: 1; }
 main { min-height: 70vh; padding-bottom: 120px; }
-.grade { display: grid; grid-template-columns: repeat(5, 1fr); padding: 48px calc(var(--m) * 2) 0; row-gap: clamp(80px, 9vw, 150px); }
+.grade { display: grid; grid-template-columns: repeat(5, 1fr); padding: 32px calc(var(--m) * 2) 0; row-gap: clamp(80px, 9vw, 150px); }
 .item { display: block; width: var(--w); margin-top: var(--y); margin-left: var(--x); align-self: start; }
 .item img, #olho img { display: block; width: 100%; aspect-ratio: 246/326; object-fit: cover; background: #eee; }
 .item b { display: block; font-weight: 500; margin-top: 9px; text-wrap: balance; }
@@ -57,7 +57,6 @@ main { min-height: 70vh; padding-bottom: 120px; }
 footer { padding: 24px var(--m) 32px; color: var(--cinza); } footer a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
 .vazio { padding: 80px calc(var(--m) * 2); }
 @media (max-width: 760px) {
-  header { height: 34vh; }
   .grade { grid-template-columns: repeat(2, 1fr); row-gap: 56px; padding-top: 28px; }
   .letra { grid-template-columns: 44px 1fr; } .letra h2 { font-size: 1.5rem; }
   .letra a { grid-template-columns: 1fr 1fr 66px; } .letra a span:nth-child(3), #olho { display: none; }
